@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soojin Nam's Home Page</title>
-<meta name="description" content="Soojin Nam — literate programmer, author of GWEB, credited by Donald Knuth in spiders.w.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<meta name="description" content="Soojin Nam — literate programmer, author of GWEB, credited by Donald Knuth in spiders.gw.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.gw3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 <style>
   /* Light is the default, regardless of the OS setting; the invert button
      opts into dark by stamping data-theme="dark" on the root. */
@@ -177,7 +177,7 @@
 
 <h2 id="synopsis">Synopsis</h2>
 <div class="body">
-<pre><b>sjnam</b> [<b>--literate</b>] [<b>--knuth</b>] [<b>-o</b> <i>document.pdf</i>] <i>idea</i>[<b>.w</b>] ...</pre>
+<pre><b>sjnam</b> [<b>--literate</b>] [<b>--knuth</b>] [<b>-o</b> <i>document.pdf</i>] <i>idea</i>[<b>.gw</b>] ...</pre>
   <p>There is no <b>--terse</b>. The <b>--literate</b> flag cannot be unset.</p>
 </div>
 
@@ -212,8 +212,8 @@
 
 <h2 id="gweb">GWEB</h2>
 <div class="body">
-<pre>foo.w  <span class="cmt">--[</span> <b>gtangle</b> <span class="cmt">]--&gt;</span>  foo.go                    <span class="cmt">for the machine</span>
-foo.w  <span class="cmt">--[</span> <b>gweave</b>  <span class="cmt">]--&gt;</span>  foo.tex  <span class="cmt">--&gt;</span>  foo.pdf     <span class="cmt">for people</span></pre>
+<pre>foo.gw  <span class="cmt">--[</span> <b>gtangle</b> <span class="cmt">]--&gt;</span>  foo.go                    <span class="cmt">for the machine</span>
+foo.gw  <span class="cmt">--[</span> <b>gweave</b>  <span class="cmt">]--&gt;</span>  foo.tex  <span class="cmt">--&gt;</span>  foo.pdf     <span class="cmt">for people</span></pre>
 
   <p>One source file. Two readings of it.</p>
 
@@ -225,7 +225,7 @@ foo.w  <span class="cmt">--[</span> <b>gweave</b>  <span class="cmt">]--&gt;</sp
   <p>The premise, which is Knuth's, is that a program is a piece of writing
   addressed to human beings, and only incidentally something a compiler
   consumes. So you do not write a program and then document it. You write one
-  <b>.w</b> file — a <i>web</i> — in which TeX prose and Go code are the same
+  <b>.gw</b> file — a <i>web</i> — in which TeX prose and Go code are the same
   document, ordered the way the idea unfolds rather than the way the compiler
   demands. Then two tools read that file in opposite directions:</p>
 
@@ -259,13 +259,13 @@ foo.w  <span class="cmt">--[</span> <b>gweave</b>  <span class="cmt">]--&gt;</sp
     <dt><a href="https://github.com/sjnam/gweb-examples">gweb-examples</a></dt>
     <dd>Forty-odd literate Go programs, and the best answer to what GWEB is
     for. Most are ports of Knuth's own CWEB programs — backtrackers
-    (<b>back-20q.w</b>, <b>back-dissect.w</b>, <b>back-graceful.w</b>),
-    <b>matula.w</b>, <b>tarjan-strong.w</b>, <b>polynum.w</b>, and the
-    Koda–Ruskey trilogy that closes with <b>spiders.w</b> — checked against
+    (<b>back-20q.gw</b>, <b>back-dissect.gw</b>, <b>back-graceful.gw</b>),
+    <b>matula.gw</b>, <b>tarjan-strong.gw</b>, <b>polynum.gw</b>, and the
+    Koda–Ruskey trilogy that closes with <b>spiders.gw</b> — checked against
     the C originals, with Knuth's change files carried over as GWEB ones; a few
     bugs in the published programs turned up along the way and were fixed.
-    Beside them are expositions of algorithms worth knowing (<b>ziptree.w</b>,
-    <b>ntt.w</b>). All are Korean essays; most carry MetaPost figures.</dd>
+    Beside them are expositions of algorithms worth knowing (<b>ziptree.gw</b>,
+    <b>ntt.gw</b>). All are Korean essays; most carry MetaPost figures.</dd>
   </dl>
 
   <p>Longer programs written in GWEB, each its own repository:</p>
@@ -280,32 +280,32 @@ foo.w  <span class="cmt">--[</span> <b>gweave</b>  <span class="cmt">]--&gt;</sp
     translated whole.</dd>
     <dt><a href="https://github.com/sjnam/go-tex">go-tex</a></dt>
     <dd>This is a Korean and Go translation of Donald E. Knuth’s typesetting
-    program TeX, specifically the literate program <i>tex.web</i> (version 3.141592653).
+    program TeX, specifically the literate program <i>tex.gweb</i> (version 3.141592653).
     The original consists of English explanations and Pascal code, whereas
     this translation renders the explanations in Korean and translates the code
     into Go. The entire translation is contained in a single <i>GWEB</i> (WEB for Go)
-    `.w` file, <i>tex.w</i>.</dd>
+    `.gw` file, <i>tex.gw</i>.</dd>
     <dt><a href="https://github.com/sjnam/go-mf">go-mf</a></dt>
-    <dd>The companion to <i>tex-the-program</i>: Knuth's <i>mf.web</i>
+    <dd>The companion to <i>go-tex</i>: Knuth's <i>mf.gweb</i>
     (version 2.71828182), with the explanations in Korean and the code in Go,
-    all in one GWEB file, <i>mf.w</i>. Twenty-six MetaPost figures not in the
+    all in one GWEB file, <i>mf.gw</i>. Twenty-six MetaPost figures not in the
     original are added. The program it tangles into passes Knuth's TRAP test
     and produces the same TFM and GF files as the real METAFONT.</dd>
     <dt><a href="https://github.com/sjnam/spider">spider</a></dt>
     <dd>A faithful Go implementation of Knuth and Ruskey's constrained
     Gray-sequence algorithms, and the bug report Knuth adopted into
-    <i>spiders.w</i>.</dd>
+    <i>spiders.gw</i>.</dd>
     <dt><a href="https://github.com/sjnam/knight-tours">knight-tours</a></dt>
     <dd>Knight's tours drawn in MetaPost — Celtic, framed, long and skinny,
     non-crossing. Long live Geek Art!</dd>
   </dl>
 
-  <p>Whichever you open, start with the PDF the <b>.w</b> weaves into.</p>
+  <p>Whichever you open, start with the PDF the <b>.gw</b> weaves into.</p>
 
   <p>And one to play with in the browser:</p>
   <dl>
     <dt><a href="skew-ternary/">skew-ternary</a></dt>
-    <dd>The interactive "app" Knuth wished for in <b>skew-ternary-calc.w</b>.
+    <dd>The interactive "app" Knuth wished for in <b>skew-ternary-calc.gw</b>.
     Watch Alice the ant walk the state chart of a skew ternary tree, step
     through its four conjugates, and see their planar maps turn out to be
     one another's duals. The computations are the program's own, checked
@@ -330,9 +330,9 @@ foo.w  <span class="cmt">--[</span> <b>gweave</b>  <span class="cmt">]--&gt;</sp
   in Go — the first program here taken from Knuth.</p>
 
   <p>In 2026 the threads converged. <b>spider</b> found the bug in
-  <i>spiders.w</i>; <b>GWEB</b> was begun that same June, and everything
+  <i>spiders.gw</i>; <b>GWEB</b> was begun that same June, and everything
   under WORKS followed. TeX and MetaPost, there from the start, became the
-  typesetting half of every <b>.w</b>, and mpresty was ported to Go as
+  typesetting half of every <b>.gw</b>, and mpresty was ported to Go as
   <a href="https://github.com/sjnam/go-mpresty">go-mpresty</a>.</p>
 </div>
 
