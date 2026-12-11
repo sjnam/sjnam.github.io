@@ -3,26 +3,26 @@
 <title>Skew Ternary Trees</title>
 <style>
 :root {
-  /* 글꼴도 홈페이지를 따른다. 홈페이지는 시스템 고정폭(맥에서는 SF Mono)이고,
-     본문은 같은 집안의 시스템 산세리프(맥에서는 SF Pro)로 쓴다. */
+  /* Fonts follow the home page too. The home page uses the system monospace (SF Mono
+     on a Mac); body text uses the system sans serif of the same family (SF Pro). */
   --sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
           "DejaVu Sans Mono", "Liberation Mono", monospace;
-  --paper:   #f7f5ef;   /* 바탕과 무채색은 sjnam.github.io 홈페이지를 따른다 */
+  --paper:   #f7f5ef;   /* background and grays follow the sjnam.github.io home page */
   --surface: #fcfbf7;
   --ink:     #232323;
   --muted:   #5f5e57;
   --faint:   #8a887e;
   --rule:    #ddd8cc;
-  --blue:    #2b3fc4;   /* 싹 */
-  --red:     #bc372c;   /* 계급 */
-  --green:   #16794f;   /* 실 */
+  --blue:    #2b3fc4;   /* buds */
+  --red:     #bc372c;   /* ranks */
+  --green:   #16794f;   /* filaments */
   --blue-w:  #e6e8fb;
   --shadow:  0 1px 2px rgba(35,35,30,.05), 0 8px 24px -16px rgba(35,35,30,.25);
 }
-/* 홈페이지처럼 밝은 화면이 기본이다. 홈페이지에서 invert로 어둡게 해 두었으면
-   (저장 키 gweb-theme) 아래 스크립트가 data-theme="dark"를 찍는다. */
+/* Light is the default, as on the home page. If the home page has been darkened with
+   invert (storage key gweb-theme), the script below sets data-theme="dark". */
 :root[data-theme="dark"] {
   --paper:   #0d0d0d;
   --surface: #161616;
@@ -50,13 +50,13 @@ body {
   padding-right: 20px;
   -webkit-font-smoothing: antialiased;
 }
-.gwrap { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 3.25rem; }
+.wrap { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 3.25rem; }
 .prose { max-width: 33em; }
 p { margin: 0 0 .9em; }
 p:last-child { margin-bottom: 0; }
 a { color: var(--blue); text-decoration-thickness: .5px; text-underline-offset: 2px; }
 
-/* ── 머리 ── */
+/* ── header ── */
 .eyebrow {
   font-family: var(--mono);
   font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
@@ -75,7 +75,7 @@ h1 {
 }
 .theorem b { font-style: normal; font-weight: 500; }
 
-/* ── 판 ── */
+/* ── panels ── */
 figure { margin: 0; display: flex; flex-direction: column; gap: .85rem; }
 .plate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 h2 {
@@ -96,7 +96,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
 svg { display: block; width: 100%; height: auto; max-width: 100%; }
 svg text { fill: var(--ink); font-family: var(--sans); }
 
-/* ── 조종 ── */
+/* ── controls ── */
 .rail { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
 button, select, input[type=text] {
   font: inherit; font-size: .9rem; color: var(--ink);
@@ -126,7 +126,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .seg button:foc
 }
 .readout em { font-style: normal; color: var(--ink); }
 
-/* ── 쌓인 싹 ── */
+/* ── stacked buds ── */
 .stackbar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; min-height: 2rem; }
 .stacklabel {
   font-family: var(--mono); font-size: .68rem;
@@ -141,7 +141,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .seg button:foc
 .chip.free { border-color: var(--blue); color: var(--surface); background: var(--blue); font-weight: 500; }
 .chip .ov { text-decoration: overline; text-decoration-thickness: .06em; }
 
-/* ── 켤레 ── */
+/* ── conjugates ── */
 .conjrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
 .conj {
   border: 1px solid var(--rule); border-radius: 4px; padding: .6rem .5rem .45rem;
@@ -169,7 +169,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .seg button:foc
 }
 a .args { color: inherit; }
 
-/* ── 평면 지도 ── */
+/* ── planar maps ── */
 .maprow { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
 .map {
   border: 1px solid var(--rule); border-radius: 4px; padding: .6rem .7rem .7rem;
@@ -238,7 +238,7 @@ footer .prose { max-width: 36em; }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .conjrow, .maprow { grid-template-columns: repeat(2, 1fr); }
-  .map .cnt { min-height: 2.9em; }   /* 두 줄로 접혀도 같은 줄 카드의 그림 높이가 맞게 */
+  .map .cnt { min-height: 2.9em; }   /* so pictures in a row of cards line up even when this wraps to two lines */
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -343,7 +343,7 @@ try { if (localStorage.getItem("gweb-theme") === "dark") document.documentElemen
 <footer>
   <div class="prose">
     <p>The computations are a direct translation of Knuth’s
-    <a href="https://www-cs-faculty.stanford.edu/~knuth/programs/skew-ternary-calc.gw"><span class="args" style="display:inline">skew-ternary-calc.gw</span></a>: the chapters that parse
+    <a href="https://www-cs-faculty.stanford.edu/~knuth/programs/skew-ternary-calc.w"><span class="args" style="display:inline">skew-ternary-calc.w</span></a>: the chapters that parse
     the tree and build the state chart, and the four chapters that turn a tree into a planar map
     (from the quad-edge data structure through the correspondence of Del Lungo et al.). On more
     than 8,900 distinct random trees they reproduce the program’s entire output character for
@@ -361,8 +361,8 @@ try { if (localStorage.getItem("gweb-theme") === "dark") document.documentElemen
 <script>
 "use strict";
 
-/* ══════════ 셈하기 ══════════
-   skew-ternary-calc.gw의 「새기기」와 「상태표」 장을 옮긴 것. */
+/* ══════════ Calculation ══════════
+   A translation of the chapters "Parsing" and "The state chart" of skew-ternary-calc.gw. */
 
 const SENTINEL = 999, OFFSET = 2;
 
@@ -482,11 +482,12 @@ function skew(args) {
   return {node, bud, buds, n, root: bud[1].parent, chart, free: stack.slice(0, 4), conj};
 }
 
-/* ══════════ 평면 지도 ══════════
-   skew-ternary-calc.gw의 「quad-edge 자료 구조」부터 「Del Lungo 들의 평면 지도」까지
-   네 장을 옮긴 것. 꼭지 pip(u,i)는 변 u(글자 코드, 뿌리 변은 ‘*’)의 i번 꼭지이고,
-   짝수 꼭지는 꼭짓점 고리에, 홀수 꼭지는 면 고리에 든다. 상태표는 first와 second
-   두 밭만 쓰므로 줄마다 Int32Array 둘로 펼쳤다. */
+/* ══════════ Planar maps ══════════
+   A translation of the four chapters of skew-ternary-calc.gw from "The quad-edge data
+   structure" through "Planar maps, conformemente a Del Lungo et al." Pip pip(u,i) is pip
+   number i of edge u (a character code; the root edge is ‘*’). Even pips belong to vertex
+   cycles, odd pips to face cycles. Charts use only the first and second fields, so each
+   row is spread out into two Int32Arrays. */
 
 const ROOT = 42, ROW = 256;   // ‘*’, 4*maxcodes
 const pip = (u, i) => u << 2 | i, pipEdge = p => p >> 2, pipSub = p => p & 3;
@@ -521,15 +522,15 @@ function planarMaps(r) {
     let r = alphainv[p], s = alphainv[q];
     alphainv[p] = s; alphainv[q] = r;
     alpha[s] = p; alpha[r] = q;
-    p = alpha[rot(p)]; q = alpha[rot(q)];   // 이제 알맞은 면들을 맞바꾼다
+    p = alpha[rot(p)]; q = alpha[rot(q)];   // now swap the appropriate faces
     r = alphainv[p]; s = alphainv[q];
     alphainv[p] = s; alphainv[q] = r;
     alpha[s] = p; alpha[r] = q;
     verts--;
   }
 
-  // printAlpha가 찍는 차례 그대로 고리를 모은다: 같은 홀짝의 꼭지를 ‘*’부터 훑어
-  // 아직 못 본 꼭지 p를 만나면 alpha[p]에서 시작해 p로 끝나는 고리를 적는다.
+  // Collect the cycles in exactly the order printAlpha prints them: scan the pips of one
+  // parity starting at ‘*’, and at each unseen pip p record the cycle from alpha[p] to p.
   function snapshot() {
     const cycles = par => {
       const out = [], seen = new Uint8Array(4*256);
@@ -551,7 +552,7 @@ function planarMaps(r) {
   function rnbpmJS(s, r, h) {
     let i = 0, j = 0, k = 0, l = 0, m = 0, p = 0, q = 0, t = 0, tt = 0, apip = 0, steps = 0;
     const S = s*ROW, S1 = (s+1)*ROW;
-    // 계급 0인 첫 마디의 수 m을 알아내어 쌓는다
+    // determine the number m of initial rank 0 nodes, and stack them
     if (csS[S] !== 0) confusion("no root bud");
     steps = 1;
     for (m = 1; ; m++) {
@@ -561,22 +562,22 @@ function planarMaps(r) {
       steps++;
       if (stk[h+m] === 0) break;
     }
-    apip = pip(r, 2);   // 블록을 붙일 꼭지
+    apip = pip(r, 2);   // the pip where the next block will be attached
     while (m !== 0) {
       m--;
       t = stk[h+m];
-      // 다음 T* 밑에 깔린 나무 T를 chartstack[s+1]에 옮긴다
+      // copy the tree T underlying the next T* into chartstack[s+1]
       if (csS[S+steps] === 0) l = -1;
       else {
         tt = csS[S+steps];
         if (csF[S+steps] !== t) confusion("wrong parent");
         steps++;
-        tmpF[0] = tmpS[0] = 0;   // 허수아비 싹
+        tmpF[0] = tmpS[0] = 0;   // a dummy bud
         q = 0; l = 0;
         for (j = 1; csS[S+steps] !== t; steps++, j++) {
           tmpF[j] = csF[S+steps]; tmpS[j] = csS[S+steps];
-          if (q === 2) k = j;          // 계급 2인 마지막 싹의 자리를 적어 둔다
-          else if (q === -1) l++;      // 계급 −1인 싹을 센다
+          if (q === 2) k = j;          // remember the position of the last bud of rank 2
+          else if (q === -1) l++;      // count the buds of rank −1
           if (tmpS[j] !== 0) q--; else q++;
         }
         if (csF[S+steps] !== tt) confusion("right bracket");
@@ -584,11 +585,11 @@ function planarMaps(r) {
         for (i = 0; i < k; i++) { csF[S1+i+j-k] = tmpF[i]; csS[S1+i+j-k] = tmpS[i]; }
       }
       steps++;
-      // 감싼 호가 제자리에 있는지 살핀다
+      // check that the bracketing arc is in place
       if (m !== 0 && l >= 0 && (csF[S+steps] !== t || csS[S+steps] !== stk[h+m-1]))
         confusion("arc bracketing");
       steps++;
-      if (l < 0) p = pip(t, 1);   // 빈 나무의 지도는 꾸미지 않은 뿌리 변뿐이다
+      if (l < 0) p = pip(t, 1);   // the map for an empty tree is the unadorned root edge
       else {
         if (csS[S1+2] !== 0) stk[h+m] = csF[S1+2];
         else if (csS[S1+3] !== 0) stk[h+m] = csF[S1+3];
@@ -596,16 +597,16 @@ function planarMaps(r) {
         rnbpmJS(s+1, t, h+m);
         for (p = alphainv[pip(t, 3)]; l !== 0; l--) p = alphainv[p];
       }
-      splice(irot(p), apip);   // 새 지도를 앞 조각에 이어 붙인다
+      splice(irot(p), apip);   // splice the new map to the previous fragment
       apip = pip(t, 2);
     }
-    splice(pip(r, 0), apip);   // 모두를 고리로 이어 붙인다
+    splice(pip(r, 0), apip);   // splice everything into a cycle
   }
 
   function rnbpmDDP(s, r) {
     let c = 0, i = 0, j = 0, jj = 0, k = 0, p = 0, q = 0, rr = 0, steps = 0;
     const S = s*ROW, S1 = (s+1)*ROW;
-    // 앞선 차례로 계급 0인 마지막 마디 c와 그 부모 p를 찾는다
+    // find the last rank 0 node c in preorder, and its parent p
     if (csS[S] !== 0) confusion("no root bud");
     q = -1;
     for (steps = 1; csS[S+steps] !== SENTINEL; steps++) {
@@ -614,18 +615,18 @@ function planarMaps(r) {
     }
     if (q !== 2) confusion("bad rank at end");
     c = csS[S+j-1];
-    if (c === 0) {   // c가 상태표에 담긴 나무의 뿌리다
+    if (c === 0) {   // c is the root of the tree in the chart
       if (j !== 1) confusion("parentless rank -1 bud not at beginning");
       c = csF[S+steps]; p = 0;
     } else p = csF[S+j-1];
     if (csS[S+j+1] !== 0) confusion("not the last zero");
-    // c의 오른쪽 부분나무 R에서 R⁻를 chartstack[s+1]에 옮긴다
+    // copy R⁻ into chartstack[s+1], where R is c's right subtree
     jj = j - 1; steps = j + 2;
     rr = csS[S+steps];
-    if (rr !== 0) {   // rr는 비어 있지 않은 부분나무 R의 뿌리다
+    if (rr !== 0) {   // rr is the root of the nonempty subtree R
       if (csF[S+steps] !== c) confusion("wrong parent");
       steps++;
-      tmpF[0] = tmpS[0] = 0;   // 허수아비 싹
+      tmpF[0] = tmpS[0] = 0;   // a dummy bud
       q = 0;
       for (j = 1; csS[S+steps] !== c; steps++, j++) {
         tmpF[j] = csF[S+steps]; tmpS[j] = csS[S+steps];
@@ -641,30 +642,30 @@ function planarMaps(r) {
       else csF[S1+j] = rr;
     }
     steps++;
-    if (rr !== 0) rnbpmDDP(s+1, c);   // T의 지도를 되돌아 짓는다
-    // 나무의 나머지를 chartstack[s+1]에 옮긴다
+    if (rr !== 0) rnbpmDDP(s+1, c);   // recursively build the map for T
+    // copy the rest of the tree into chartstack[s+1]
     if (p !== 0) {
       for (i = 0; i < jj; i++) { csF[S1+i] = csF[S+i]; csS[S1+i] = csS[S+i]; }
-      csF[S1+i] = csS[S1+i] = 0;   // c 자리의 싹
+      csF[S1+i] = csS[S1+i] = 0;   // a bud where c was
       i++;
       for (steps++; ; steps++, i++) {
         csF[S1+i] = csF[S+steps]; csS[S1+i] = csS[S+steps];
         if (csS[S1+i] === SENTINEL) break;
       }
-      rnbpmDDP(s+1, r);   // S의 지도를 되돌아 짓는다
+      rnbpmDDP(s+1, r);   // recursively build the map for S
     }
-    // 마법 같은 이어붙이기 셋으로 모두를 엮는다
-    if (rr === 0) {   // T̂가 비어 있다
+    // tie everything together with three magic splices
+    if (rr === 0) {   // T̂ is empty
       splice(pip(c, 0), p !== 0 ? alpha[pip(p, 0)] : pip(r, 2));
     } else {
       splice(pip(c, 2), p !== 0 ? alpha[pip(p, 0)] : pip(r, 2));
       splice(pip(c, 2), alpha[pip(c, 2)]);
-      verts += 2;   // 같은 꼭짓점의 꼭지 둘을 갈라놓았으므로
+      verts += 2;   // because two pips of the same vertex were split apart
     }
     splice(pip(c, 2), irot(alphainv[pip(r, 3)]));
   }
 
-  // j번째 비스듬한 나무의 상태표를 chartstack[0]에 옮기고 그 길이를 돌려준다
+  // copy the chart of the jth skew tree into chartstack[0], and return its length
   function loadChart(j) {
     const st = bud[free[j]].stepno;
     let k = 0;
@@ -692,19 +693,22 @@ function planarMaps(r) {
   return {js, ddp};
 }
 
-/* ══════════ 지도 자리잡기 ══════════
-   지도의 꼭짓점·변·면마다 마디를 하나씩 두고 깃발(꼭짓점–변–면)마다 삼각형을 하나씩
-   두면 무게중심 세분이 된다. 나눌 수 없는 지도에는 고리 변이 없고 면의 테두리가 늘
-   단순한 고리이므로, 이것은 겹변 없는 삼각분할이다. 바깥 면의 마디를 빼면 둘레가
-   꼭짓점과 변 마디가 번갈아 놓인 고리이고 현이 없는 삼각분할 원판이 남는다. 둘레를
-   원 위에 고정하고 안쪽 마디마다 이웃의 평균 자리에 놓으면(Tutte) 삼각형이 하나도
-   뒤집히지 않는다(Floater 2003) — 곧 교차 없는 그림이다. 다만 안쪽이 몰리므로,
-   삼각형이 뒤집히지 않는 한에서 마디들을 밀어 편다.
+/* ══════════ Map layout ══════════
+   Put one node at each vertex, edge, and face of the map, and one triangle at each flag
+   (vertex–edge–face), and you get the barycentric subdivision. A nonseparable map has no
+   loops, and the boundary of every face is a simple cycle, so this is a triangulation
+   without multiple edges. Leaving out the node of the exterior face leaves a chordless
+   triangulated disk whose boundary is a cycle alternating between vertex and edge nodes.
+   Fix the boundary on a circle and put each interior node at the average of its
+   neighbors (Tutte), and no triangle is flipped (Floater 2003) — that is, the drawing has
+   no crossings. The interior is crowded, though, so the nodes are pushed apart as long as
+   no triangle flips.
 
-   αρ가 꼭짓점 꼭지 p를 면 꼭지 rot(α p)로 보내므로, 꼭짓점 둘레에서 p와 α p 사이의
-   모퉁이는 rot(α p)가 든 면에 속한다. 거꾸로 면 둘레에서 q와 α q 사이의 모퉁이는
-   rot(α q)가 든 꼭짓점에 속한다. 모퉁이마다 삼각형 둘 (v, p의 변, 면)과 (v, 면,
-   α p의 변)이 반시계로 놓이니, 그림이 옳으면 넓이가 모두 양수다. */
+   αρ takes a vertex pip p to the face pip rot(α p), so around a vertex the corner between
+   p and α p belongs to the face containing rot(α p). Conversely, around a face the corner
+   between q and α q belongs to the vertex containing rot(α q). Each corner has two
+   triangles, (v, p's edge, face) and (v, face, α p's edge), placed counterclockwise, so in
+   a correct drawing all their areas are positive. */
 
 function mapLayout(m) {
   const {alpha, verts, faces} = m;
@@ -717,7 +721,7 @@ function mapLayout(m) {
   faces.forEach((c, i) => c.forEach(p => fOf[p] = i));
   const E = edges.length, N = V + E + F, fNode = i => V + E + i;
 
-  // 세분의 이웃과 삼각형
+  // neighbors and triangles of the subdivision
   const adj = Array.from({length: N}, () => new Set());
   const link = (a, b) => { adj[a].add(b); adj[b].add(a); };
   const tris = [];
@@ -728,9 +732,10 @@ function mapLayout(m) {
     tris.push([v, e1, f], [v, f, e2]);
   }
 
-  // 바깥 면은 뿌리 변 양쪽의 두 면 가운데 변이 많은 쪽이다(같으면 ‘*3’ 쪽). 변이
-  // 둘뿐인 면을 바깥에 두면 둘레가 마름모가 되어 안쪽이 납작하게 눌린다. 면 고리는
-  // 면 안에서 보아 반시계이므로 바깥 면은 그림에서 시계 방향으로 돈다.
+  // The exterior face is whichever of the two faces beside the root edge has more edges
+  // (the ‘*3’ side if they tie). With a two-edge face outside, the boundary would be a
+  // rhombus and the inside would be squashed flat. Face cycles run counterclockwise as
+  // seen from inside the face, so the exterior face runs clockwise in the drawing.
   const f1 = fOf[pip(ROOT, 1)], f3 = fOf[pip(ROOT, 3)];
   const outF = faces[f1].length > faces[f3].length ? f1 : f3, out = fNode(outF);
   const x = new Float64Array(N), y = new Float64Array(N), fixed = new Uint8Array(N);
@@ -742,7 +747,7 @@ function mapLayout(m) {
   });
   fixed[out] = 1;
 
-  // Tutte: 안쪽 마디마다 deg·x_i − Σ x_j = 0을 가우스 소거로 푼다
+  // Tutte: solve deg·x_i − Σ x_j = 0 for each interior node by Gaussian elimination
   const free = [], col = new Int32Array(N).fill(-1);
   for (let u = 0; u < N; u++) if (!fixed[u]) { col[u] = free.length; free.push(u); }
   const k = free.length;
@@ -769,10 +774,11 @@ function mapLayout(m) {
     x[free[c]] = sx / A[c][c]; y[free[c]] = sy / A[c][c];
   }
 
-  // 펴기. Tutte 그림은 안쪽이 몰리므로, 마디끼리 밀어내고 세분의 이웃끼리 당기는
-  // 힘(Fruchterman–Reingold)으로 조금씩 옮긴다. 다만 한 걸음마다 그 마디에 닿은
-  // 삼각형이 모두 반시계로 남는지 보고, 하나라도 뒤집히면 걸음을 줄이거나 물린다.
-  // 둘레가 볼록하고 삼각형이 하나도 뒤집히지 않으면 그림은 여전히 교차가 없다.
+  // Spreading. A Tutte drawing is crowded inside, so the nodes are moved a little at a
+  // time by forces that push nodes apart and pull neighbors in the subdivision together
+  // (Fruchterman–Reingold). But at every step we check that all triangles touching the
+  // node stay counterclockwise; if even one flips, the step is shortened or undone. With
+  // a convex boundary and no flipped triangles, the drawing still has no crossings.
   const fan = Array.from({length: N}, () => []);
   for (const t of tris) {
     if (t.includes(out)) continue;
@@ -808,11 +814,13 @@ function mapLayout(m) {
     }
   }
 
-  // 곧게 펴기. 밀어내기는 변 마디까지 밀어 변을 계단처럼 꺾어 놓는다. 이제 꼭짓점은
-  // 그대로 두고, 변 마디는 두 끝점의 한가운데로, 면 마디는 이웃의 평균 자리로 옮긴다.
-  // 여기서도 삼각형이 뒤집히면 걸음을 줄이므로, 겹변처럼 꼭 꺾여야 하는 변만 꺾인다.
-  // 다만 겹변 둘이 같은 한가운데로 끌려가 포개지지 않도록, 삼각형 넓이가 바닥
-  // 0.08K² 아래로 줄어드는 걸음은 받지 않는다(이미 그보다 작으면 더 줄지만 않게).
+  // Straightening. Pushing apart also pushes the edge nodes, bending edges like
+  // staircases. Now the vertices stay put, each edge node moves to the midpoint of its
+  // endpoints, and each face node to the average of its neighbors. Here too a step is
+  // shortened if a triangle would flip, so only edges that must bend, like multiple
+  // edges, stay bent. But so that two parallel edges aren't pulled onto the same
+  // midpoint, a step that shrinks a triangle's area below the floor 0.08K² is refused
+  // (if it is already smaller, it just mustn't shrink further).
   const floor = 0.08 * K * K;
   const area = (u, px, py, v, w) => ((x[v] - px) * (y[w] - py) - (y[v] - py) * (x[w] - px)) / 2;
   const roomy = (u, px, py) => {
@@ -843,7 +851,7 @@ function mapLayout(m) {
   return {V, E, F, edges, vOf, fOf, eIx, fNode, outF, ring, tris, x, y};
 }
 
-/* ══════════ 자리잡기 ══════════ */
+/* ══════════ Layout ══════════ */
 
 function layout(r, mode) {
   const {node, bud, n, root, chart} = r;
@@ -873,7 +881,7 @@ const rankOf   = (r, b) => (b === 1 ? 0 : r.bud[b].rank);
 const esc      = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const sgn      = v => (v < 0 ? "−" + (-v) : String(v));
 
-/* 싹을 나타내는 작은 세모. 꼭짓점이 부모 쪽을 가리킨다. */
+/* A small triangle for a bud. Its apex points toward the parent. */
 function budShape(bx, by, px, py) {
   let ux = px - bx, uy = py - by;
   const len = Math.hypot(ux, uy) || 1;
@@ -884,7 +892,7 @@ function budShape(bx, by, px, py) {
   return {apex: [ax, ay], pts: [ax, ay, c1[0], c1[1], c2[0], c2[1]].map(v => v.toFixed(1)).join(" ")};
 }
 
-/* ══════════ 나무 그리기 ══════════ */
+/* ══════════ Drawing the tree ══════════ */
 
 function drawTree(r, mode, step) {
   const {np, bp, DY} = layout(r, mode);
@@ -899,7 +907,7 @@ function drawTree(r, mode, step) {
     g.push('<line class="base" x1="-999" y1="0" x2="999" y2="0"/>');
   }
 
-  /* 이음줄 */
+  /* links */
   for (const pk in np) {
     const p = +pk, P = np[p];
     see(P.x, P.y);
@@ -916,13 +924,13 @@ function drawTree(r, mode, step) {
       }
     }
   }
-  { /* 뿌리 싹 */
+  { /* the root bud */
     const B = bp[1], P = np[r.root], sh = budShape(B.x, B.y, P.x, P.y);
     see(B.x, B.y);
     g.push(`<line class="twig" x1="${P.x.toFixed(1)}" y1="${P.y.toFixed(1)}" x2="${sh.apex[0].toFixed(1)}" y2="${sh.apex[1].toFixed(1)}"/>`);
   }
 
-  /* 싹 */
+  /* buds */
   const freeSet = new Set(r.free);
   for (const bk in bp) {
     const b = +bk, B = bp[b];
@@ -941,7 +949,7 @@ function drawTree(r, mode, step) {
     see(B.x, ly); see(B.x + 16, B.y - 12);
   }
 
-  /* 마디 */
+  /* nodes */
   for (const pk in np) {
     const p = +pk, P = np[p];
     g.push(`<circle class="nodec" cx="${P.x.toFixed(1)}" cy="${P.y.toFixed(1)}" r="10"/>`);
@@ -950,7 +958,7 @@ function drawTree(r, mode, step) {
     see(P.x + 20, P.y - 14);
   }
 
-  /* 앨리스 */
+  /* Alice */
   let ax, ay;
   if (hotArc) {
     const A = np[hotArc[0]], B = np[hotArc[1]];
@@ -985,7 +993,7 @@ function drawTree(r, mode, step) {
     </style>${g.join("")}</svg>`;
 }
 
-/* ══════════ 상태표 그리기 ══════════ */
+/* ══════════ Drawing the state chart ══════════ */
 
 function drawChart(r, step) {
   const N = 4*r.n, ch = r.chart;
@@ -1000,7 +1008,7 @@ function drawChart(r, step) {
     g.push(`<line class="${v === 0 ? "grid0" : "grid"}" x1="${X(0)-10}" y1="${Y(v)}" x2="${(X(N)+10).toFixed(1)}" y2="${Y(v)}"/>`
          + `<text class="axis" x="${X(0)-16}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end">${sgn(v)}</text>`);
 
-  /* 실: 맞붙은 호와 싹을 잇는다 */
+  /* filaments: join matched arcs and buds */
   for (let i = 0; i < N; i++) {
     if (ch[i].second === 0) continue;
     const j = r.bud[ch[i].match].stepno;
@@ -1008,12 +1016,12 @@ function drawChart(r, step) {
     g.push(`<path class="fil" d="M ${X(j).toFixed(1)} ${y.toFixed(1)} Q ${mx.toFixed(1)} ${(y - lift).toFixed(1)} ${X(i).toFixed(1)} ${y.toFixed(1)}"/>`);
   }
 
-  /* 계단 */
+  /* the staircase */
   let d = `M ${X(0).toFixed(1)} ${Y(st(0)).toFixed(1)}`;
   for (let i = 0; i < N; i++) d += ` L ${X(i+1).toFixed(1)} ${Y(st(i)).toFixed(1)} L ${X(i+1).toFixed(1)} ${Y(st(i+1)).toFixed(1)}`;
   g.push(`<path class="walk" d="${d}"/>`);
 
-  /* 걸음마다의 표 */
+  /* the table of steps */
   const freeSet = new Set(r.free);
   for (let i = 0; i < N; i++) {
     const bud = ch[i].second === 0, x = X(i) + DX/2, y = Y(st(i));
@@ -1030,7 +1038,7 @@ function drawChart(r, step) {
     }
   }
 
-  /* 지금 걸음 */
+  /* the current step */
   g.push(`<rect class="now" x="${X(step).toFixed(1)}" y="${(Y(hi) - 22).toFixed(1)}" width="${DX.toFixed(1)}" height="${((hi - lo)*DY + 40).toFixed(1)}" rx="2"/>`);
   const nx = X(step) + DX/2, ny = Y(st(step));
   g.push(`<circle class="ant-halo" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="8"/>`);
@@ -1043,7 +1051,7 @@ function drawChart(r, step) {
       .grid{stroke:var(--rule);stroke-width:.8}
       .grid0{stroke:var(--red);stroke-width:.9;opacity:.5}
       .axis{font-size:9px;fill:var(--faint)}
-      .gwalk{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+      .walk{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
       .fil{fill:none;stroke:var(--green);stroke-width:1;stroke-dasharray:3 3;opacity:.85}
       .mkbud{fill:var(--blue)}
       .mkarc{fill:var(--faint)}
@@ -1056,12 +1064,12 @@ function drawChart(r, step) {
     </style>${g.join("")}</svg>`;
 }
 
-/* ══════════ 켤레 작은 그림 ══════════ */
+/* ══════════ Conjugate thumbnails ══════════ */
 
 function drawMini(rr) {
   const {np} = layout(rr, "depth");
-  /* 싹을 그리지 않으므로 싹이 차지하던 가로 자리를 걷어낸다. 차례는 그대로 두어
-     가지가 엇갈리지 않게 한다. */
+  /* Buds aren't drawn, so remove the horizontal room they took up. The order is kept,
+     so branches don't cross. */
   const xs = [...new Set(Object.keys(np).map(k => np[k].x))].sort((a, b) => a - b);
   const ix = new Map(); xs.forEach((v, i) => ix.set(v, i));
   for (const k in np) np[k] = {x: ix.get(np[k].x)*34, y: np[k].y};
@@ -1088,12 +1096,14 @@ function drawMini(rr) {
   return `<svg viewBox="${vb.map(v => v.toFixed(1)).join(" ")}" style="max-height:130px" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g.join("")}</svg>`;
 }
 
-/* ══════════ 평면 지도 목록 ══════════
-   좌표가 없으니 Go 프로그램이 찍는 것을 그대로 보인다. 덧붙여 커누스의 짐작
-   α_k = ρ̂^k α_0 ρ̂^−k를 그 자리에서 셈해 본다. 꼭지 이름을 φ = ρ̂⁻¹로 k번 바꾸면
-   (아래 첨자를 4를 법으로 하나 내리되, 뿌리 변 ‘*’만은 올린다) α_0이 α_k가 되는지.
-   원본은 α_0 ρ̂^k라고 적었지만 그 곱은 짝수 꼭지를 홀수 꼭지로 보내므로 지도가 될 수
-   없다. 이름 바꾸기, 곧 켤레가 맞다(.gw의 「돌려 보기」장). */
+/* ══════════ Planar map lists ══════════
+   These show exactly what the Go program prints, coordinates aside. In addition, Knuth's
+   conjecture α_k = ρ̂^k α_0 ρ̂^−k is checked on the spot: does renaming the pips k times by
+   φ = ρ̂⁻¹ (decreasing subscripts by one modulo 4, except for the root edge ‘*’, whose
+   subscripts increase) turn α_0 into α_k? The 2017 original wrote α_0 ρ̂^k, but that
+   product takes even pips to odd pips, so it can't be a map. Renaming, that is,
+   conjugation, is right, and Knuth's revision of 1 November 2026 says so too (see the
+   chapter "Running the program" of the .gw). */
 
 const phi = p => pipEdge(p) === ROOT ? rot(p) : irot(p);
 
@@ -1110,22 +1120,23 @@ function pipHTML(p) {
                     : `${String.fromCharCode(e)}<sub>${pipSub(p)}</sub>`;
 }
 
-// 지도 하나를 SVG로 그린다. 수학의 y는 위로, SVG의 y는 아래로 가므로 y를 뒤집어야
-// 반시계가 반시계로 보인다. 요소마다 data-on에 그것이 속한 꼭짓점(v…)과 면(f…)의
-// 열쇠를 적어 두면, 목록과 그림 어느 쪽에서 가리켜도 같은 것들이 함께 밝아진다.
+// Draw one map as SVG. Mathematical y goes up and SVG's y goes down, so y must be flipped
+// for counterclockwise to look counterclockwise. Each element records in data-on the keys
+// of the vertices (v…) and faces (f…) it belongs to, so that pointing at something in
+// either the list or the picture lights up the same things in both.
 function drawMap(m, id) {
   const L = mapLayout(m), {alpha} = m, S = 100;
   const X = u => (L.x[u] * S).toFixed(2), Y = u => (-L.y[u] * S).toFixed(2);
   const pt = u => X(u) + "," + Y(u);
   const vOf = p => L.vOf[p], fOf = p => L.fOf[p];
   const out = [];
-  // 면: 둘레를 꼭짓점과 변 마디로 잇는 다각형. 바깥 면은 테두리만 밝힌다.
+  // faces: polygons through the vertex and edge nodes of the boundary; the exterior face lights only its outline
   m.faces.forEach((c, i) => {
     const pts = [];
     for (const q of c) pts.push(pt(L.eIx[pipEdge(q)]), pt(vOf(rot(alpha[q]))));
     out.push(`<polygon class="mp-f${i === L.outF ? " outer" : ""}" data-on="f${i}" points="${pts.join(" ")}"/>`);
   });
-  // 변: 꼭짓점 – 변 마디 – 꼭짓점의 꺾은선
+  // edges: polylines vertex – edge node – vertex
   const few = L.E <= 12;
   for (const e of L.edges) {
     const a = vOf(pip(e, 0)), b = vOf(pip(e, 2)), u = L.eIx[e];
@@ -1140,10 +1151,11 @@ function drawMap(m, id) {
     const on = `v${a} v${b} f${fOf(pip(e, 1))} f${fOf(pip(e, 3))}`;
     out.push(`<text class="mp-l${few ? "" : " hid"}" data-on="${on}" x="${X(u)}" y="${Y(u)}">${String.fromCharCode(e)}</text>`);
   }
-  // 쌍대: 면 마디가 쌍대의 꼭짓점이고, 변 e의 쌍대 변은 e의 양쪽 면 마디를 e의 변
-  // 마디를 거쳐 잇는다. 세분의 변들이므로 서로 엇갈리지 않고, 원래 변과는 변 마디에서만
-  // 만난다. 바깥 면의 쌍대 꼭짓점은 무한히 먼 곳에 있다고 보아, 거기로 가는 변은 둘레의
-  // 변 마디에서 바깥쪽으로 짧게 뻗는 것으로 나타낸다.
+  // dual: the face nodes are the vertices of the dual, and the dual of edge e joins the
+  // face nodes on either side of e through e's edge node. These are edges of the
+  // subdivision, so they don't cross one another, and they meet the original edges only at
+  // edge nodes. The dual vertex of the exterior face is taken to be infinitely far away, so
+  // edges to it are drawn as short stubs pointing outward from the boundary edge nodes.
   const dual = [];
   for (const e of L.edges) {
     const u = L.eIx[e], fa = fOf(pip(e, 1)), fb = fOf(pip(e, 3));
@@ -1214,7 +1226,7 @@ function drawMaps(r, kind) {
          for the correspondence of Del Lungo et al.`);
 }
 
-/* ══════════ 움직이기 ══════════ */
+/* ══════════ Interaction ══════════ */
 
 const KNUTH = ["A-BD", "B--C", "C---", "DE-F", "E---", "F---"];
 const $ = id => document.getElementById(id);
